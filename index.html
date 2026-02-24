@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💙</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  height:100%;
+  margin:0;
+}
+
+body {
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  background-attachment: fixed;
+  color:white;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.page{
+  width:100vw;
+  height:100vh;
+  position:absolute;
+  top:0;
+  left:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  transform:translateX(100%);
+  transition:1s;
+}
+
+.page.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+h1{
+  font-size:40px;
+  text-shadow:0 0 15px #00c3ff;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#00c3ff;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 0 20px #00c3ff;
+}
+
+.photo-side{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:180px;
+}
+
+.left{ left:40px; }
+.right{ right:40px; }
+
+.photo-side img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 0 25px #00c3ff;
+}
+
+.bubbles span{
+  position:absolute;
+  bottom:-100px;
+  width:30px;
+  height:30px;
+  background:rgba(0,200,255,0.4);
+  border-radius:50%;
+  animation:bubble 15s linear infinite;
+}
+
+@keyframes bubble{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-120vh);}
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="backsound.mp3">
+</audio>
+
+<!-- BUBBLES -->
+<div class="bubbles">
+<span style="left:10%;animation-duration:12s;"></span>
+<span style="left:30%;animation-duration:18s;"></span>
+<span style="left:60%;animation-duration:15s;"></span>
+<span style="left:80%;animation-duration:20s;"></span>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>💙 Ada Surat Buat Kamu 💙</h1>
+<p>Klik open yaa...</p>
+<button onclick="nextPage(2)">OPEN</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Klik play duluu</h1>
+<p>Biar makin seruu bacanyaa</p>
+<button onclick="playMusic()">▶ PLAY</button>
+<button onclick="nextPage(3)">LANJUT</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Selamat Ulang Tahun Dedeee!!</h1>
+<h2>Aku mau jadi puitis dulu, ekhem..</h2>
+<p>Hari ini bukan cuma tentang bertambahnya usia kamu.</p>
+<p>Hari ini tentang semua proses yang sudah kamu lewati, semua hal yang sudah kamu tahan,</p> 
+<p>dan semua versi diri kamu yang sudah berusaha sampai di titik ini.</p>
+<p>Aku tahu perjalanan kamu tidak selalu mudah. Ada hari-hari yang melelahkan, ada ragu yang datang tanpa izin.</p> 
+<p>Tapi kamu tetap berjalan. Tetap mencoba. Dan itu bukan hal kecil.</p>
+
+<div class="photo-side left">
+<img src="dede.jpg">
+</div>
+
+<div class="photo-side right">
+<img src="dede2.jpg">
+</div>
+
+<button onclick="nextPage(4)">Klik inii</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>Surat Buat Dedeee</h1>
+<h2>Dibacaaa yakkk</h2>
+<p style="max-width:600px">
+Kalau aku boleh minta satu hal untuk kamu di tahun ini,</p>
+<p>aku cuma ingin kamu lebih baik pada diri sendiri.</p>
+
+<p>Kamu sering terlalu keras.</p>
+<p>Sering merasa kurang, padahal kamu sudah berusaha lebih dari cukup.</p>
+
+<p>Aku harap ke depan kamu lebih percaya diri.</p>
+<p>Lebih yakin bahwa apa yang kamu kerjakan tidak pernah sia-sia.</p>
+
+<p>Kalau nanti ada hari yang berat lagi,
+ingat kalau kamu nggak harus menghadapi semuanya sendirian.</p>
+
+<p>Ada aku.</p>
+<p>Dan aku selalu ingin jadi tempat yang aman buat kamu pulang.
+</p>
+<button onclick="nextPage(5)">Klik lagiii</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<h1>Ini dedee pas masii kicikk</h1>
+<p>Melihat foto kecil kamu, rasanya lucu sekaligus hangat.</p>
+<p>Siapa sangka anak kecil itu akan tumbuh jadi seseorang yang sekarang aku kenal.</p>
+
+<p>Dulu mungkin kamu cuma anak kecil dengan mimpi sederhana.</p>
+<p>Sekarang kamu punya tanggung jawab, tujuan, dan cara berpikir yang jauh lebih dewasa.</p>
+
+<p>Tapi satu hal yang nggak berubah —</p>
+<p>kamu tetap punya hati yang tulus.</p>
+
+<p>Dan mungkin, versi kecil kamu akan bangga kalau tahu kamu sudah sampai sejauh ini.</p>
+
+<div class="photo-side left">
+<img src="dedekecil1.jpg">
+</div>
+
+<div class="photo-side right">
+<img src="dedekecil2.jpg">
+</div>
+
+<button onclick="nextPage(6)">Klikk lagii oii</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+<h1>Kita hehee</h1>
+<p>Dan akhirnya, aku cuma mau bilang terima kasih.</p>
+
+<p>Terima kasih sudah membiarkan aku jadi bagian dari perjalanan kamu.</p>
+<p>Terima kasih sudah berbagi cerita, tawa, bahkan kekhawatiran.</p>
+
+<p>Entah nanti ke depannya bagaimana,
+aku cuma berharap kita tetap berjalan dengan saling menguatkan.</p>
+
+<p>Bukan karena harus,
+tapi karena kita memang mau.</p>
+
+<p>Selamat bertambah usia.</p>
+<p>Semoga langkah kamu selalu ringan, dan semoga kita masih punya banyak cerita untuk dibuat bersama.</p>
+
+<div class="photo-side left">
+<img src="bareng1.jpg">
+</div>
+
+<div class="photo-side right">
+<img src="bareng2.jpg">
+</div>
+
+<button onclick="nextPage(7)">Sekali lagiii</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+<h1>Hayoo masukkin kode nyaaaa</h1>
+<h2>clue nya adalah tanggal jadian kitaaa!</h2>
+<input type="password" id="kode">
+<br>
+<button onclick="cekKode()">Buka</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="page8">
+<h1>Kamu Adalah Hadiah Terindah Buat Aku</h1>
+<p> Sampai di halaman terakhir ini,
+aku cuma mau bilang satu hal lagi.</p>
+
+<p>Semoga di usia kamu yang sekarang,
+kesehatan selalu jadi hal yang paling dekat sama kamu.</p>
+<p>Semoga langkah kamu dilindungi,
+pikiran kamu selalu tenang,
+dan apa pun yang kamu kejar pelan-pelan bisa kamu capai.</p>
+
+<p>Kalau nanti ada hari yang berat,
+semoga kamu selalu punya alasan untuk tetap berdiri.</p>
+<p>Dan semoga kamu nggak pernah merasa sendirian.</p>
+
+<p>Aku juga mau minta maaf,
+kalau untuk sekarang aku baru bisa kasih ini.</p>
+<p>Cuma sebuah web sederhana yang isinya kata-kata dari aku.</p>
+
+<p>Mungkin nggak mewah,
+mungkin nggak sempurna,
+tapi semuanya aku buat dengan serius dan penuh niat.</p>
+
+<p>Dan selain ini…
+ada satu hal lagi yang sudah aku siapkan.</p>
+
+<p>Jadi sekarang,</p>
+<p>tunggu hadiah dari aku ya.</p>
+
+<p>Semoga waktu kamu terima nanti,
+kamu tahu kalau semuanya aku lakukan karena kamu berarti buat aku</p>
+</div>
+
+<script>
+function nextPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+  confetti({
+    particleCount:150,
+    spread:90
+  });
+}
+
+function cekKode(){
+  var kode=document.getElementById("kode").value;
+  if(kode==="24102024"){  // GANTI KODE DI SINI
+    nextPage(8);
+    confetti({
+      particleCount:200,
+      spread:120
+    });
+  }else{
+    alert("Kode salah 💙");
+  }
+}
+</script>
+
+</body>
+</html>
